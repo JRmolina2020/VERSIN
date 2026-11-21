@@ -21,15 +21,15 @@
                 <template #head>
                     <tr>
                         <VTh sortKey="name">Nombre</VTh>
-                        <th>Stock</th>
-                        <th>Costo</th>
+                        <th v-can="'gestion producto'">Stock</th>
+                        <th v-can="'gestion producto'">Costo</th>
                         <th>Precio M</th>
                         <th>Precio D</th>
-                        <th>%GM</th>
-                        <th>%GD</th>
+                        <th v-can="'gestion producto'">%GM</th>
+                        <th v-can="'gestion producto'">%GD</th>
                         <th>Tipo</th>
 
-                        <th>Op</th>
+                        <th v-can="'gestion producto'">Op</th>
                     </tr>
                 </template>
                 <template #body="{ rows }">
@@ -38,17 +38,19 @@
                             {{ row.name }}
                         </td>
                         <td v-else>{{ row.name }}</td>
-                        <td>{{ row.stock }}</td>
-                        <td>{{ row.cost | currency }}</td>
+                        <td v-can="'gestion producto'">{{ row.stock }}</td>
+                        <td v-can="'gestion producto'">
+                            {{ row.cost | currency }}
+                        </td>
                         <td>
                             {{ row.price | currency }}
                         </td>
 
                         <td>{{ row.price_two | currency }}</td>
-                        <td v-can="'gestion producto'" class="bg-warning">
+                        <td v-can="'gestion producto'">
                             {{ (row.price - row.cost) | currency }}
                         </td>
-                        <td v-can="'gestion producto'" class="bg-info">
+                        <td v-can="'gestion producto'">
                             {{ (row.price_two - row.cost) | currency }}
                         </td>
                         <td>{{ row.type }}</td>
@@ -60,13 +62,6 @@
                                 class="btn bg-warning btn-sm"
                             >
                                 <i class="fi fi-eye"></i>
-                            </button>
-                            <button
-                                type="button"
-                                @click="destroy(row.id)"
-                                class="btn bg-danger btn-sm"
-                            >
-                                <i class="fi fi-trash"></i>
                             </button>
                         </td>
                     </tr>

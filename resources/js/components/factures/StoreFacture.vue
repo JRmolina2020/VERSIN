@@ -5,17 +5,24 @@
             <div class="">
                 <button
                     type="button"
-                    class="btn btn-primary prod"
+                    class="btn prod text-white"
+                    style="
+                        background-color: #6f42c1;
+                        border: none;
+                        border-radius: 8px;
+                        padding: 8px 18px;
+                        font-weight: 600;
+                    "
                     data-toggle="modal"
                     data-target="#exampleDetail"
                 >
+                    <i class="fas fa-box-open mr-1"></i>
                     Productos
                 </button>
-                <span class="badge badge-warning">PF {{ sumProducts }}</span>
             </div>
 
             <div class="table-responsive mt-3">
-                <table class="table table-striped table-dark">
+                <table class="table">
                     <thead>
                         <tr>
                             <th scope="col">Item</th>
@@ -370,6 +377,21 @@
                     ></textarea>
                 </div>
             </div>
+
+            <span
+                class="badge text-white mt-2"
+                style="
+                    background-color: #1b1b1f;
+                    font-size: 10px;
+                    padding: 5px 9px;
+                    border-radius: 6px;
+                    font-weight: 600;
+                "
+            >
+                <i class="fas fa-shopping-cart mr-1"></i>
+                PRODUCTOS: {{ sumProducts }}
+            </span>
+
             <div class="row">
                 <button
                     v-if="!send"
@@ -395,8 +417,16 @@
                     <button
                         type="submit"
                         :disabled="errors.any()"
-                        class="btn btn btn-primary btn-sm mt-3"
+                        class="btn btn-sm mt-3 text-white"
+                        style="
+                            background-color: #1b1b1f;
+                            border: none;
+                            border-radius: 8px;
+                            padding: 9px 18px;
+                            font-weight: 600;
+                        "
                     >
+                        <i class="fas fa-save mr-1"></i>
                         Guardar venta
                     </button>
                 </div>
@@ -606,7 +636,7 @@ export default {
                 other: 0,
                 note: "",
                 status: 1,
-                user: 0,
+                user: 1,
                 type_sale: 1,
                 dataDetails: [],
             },
@@ -802,7 +832,7 @@ export default {
             this.formFacture.other = 0;
             this.formFacture.note = "";
             this.formFacture.status = 1;
-            this.formFacture.user = "";
+            this.formFacture.user = 1;
             this.formFacture.type_sale = "Bancolombia";
             this.formFacture.dataDetails = [];
             this.price = [];

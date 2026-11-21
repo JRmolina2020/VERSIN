@@ -9,7 +9,7 @@ export default new Vuex.Store({
         roles: [],
         permissions: [],
         products: [],
-        categories:[],
+        categories: [],
         clients: [],
         factures: [],
         typeSale: [],
@@ -20,7 +20,7 @@ export default new Vuex.Store({
         gain: [],
         gaintot: [],
         gaintotf: [],
-        gaintotPayment:[],
+        gaintotPayment: [],
         usertot: [],
         facUnique: [],
         descriptionF: [],
@@ -30,6 +30,8 @@ export default new Vuex.Store({
         income: [],
         incometot: [],
         status: false,
+        efectyCategory: [],
+        urlefectyCategory: "/api/efectyCategory",
         urlusers: "/api/users",
         urlroles: "/api/roles",
         urlpermissions: "/api/permissions",
@@ -129,6 +131,9 @@ export default new Vuex.Store({
         },
         IncomeTwomutations(state, item) {
             state.incometot = item;
+        },
+        EfectyCategorymutations(state, item) {
+            state.efectyCategory = item;
         },
     },
 
@@ -365,6 +370,18 @@ export default new Vuex.Store({
                     `${state.urlincometot}/${obj.prop1}/${obj.prop2}`
                 );
                 commit("IncomeTwomutations", response.data);
+                state.status = true;
+            } catch (error) {
+                console.log(error);
+            }
+        },
+        async EfectyCategoryactions({ commit, state }, obj) {
+            try {
+                let response = await axios.get(
+                    `${state.urlefectyCategory}/${obj.prop1}/${obj.prop2}/${obj.category}`
+                );
+
+                commit("EfectyCategorymutations", response.data);
                 state.status = true;
             } catch (error) {
                 console.log(error);

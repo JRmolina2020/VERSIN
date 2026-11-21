@@ -39,7 +39,7 @@
                 :page-size="5"
                 :currentPage.sync="currentPage"
                 @totalPagesChanged="totalPages = $event"
-                class="table table-dark"
+                class="table"
             >
                 <template #head>
                     <tr>

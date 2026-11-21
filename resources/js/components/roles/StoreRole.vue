@@ -53,7 +53,7 @@
                         </div>
                     </div>
                     <div v-if="form.id">
-                        <table class="table table-dark table-striped">
+                        <table class="table">
                             <thead>
                                 <tr>
                                     <th>Permiso</th>

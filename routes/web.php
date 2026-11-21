@@ -28,7 +28,7 @@ Route::group(['middleware' => 'auth'], function () {
     //route view two
     Route::get('/home', function () {
         return view('home');
-    });
+    })->middleware('permission:seguridad');
 
 
     Route::get('/usuarios', function () {
@@ -172,6 +172,13 @@ Route::group(['middleware' => 'auth'], function () {
             Route::post('providers', [ProviderController::class, 'store']);
             // Route::put('/clients/{id}', [ClientController::class, 'update'])->where('id', '[0-9]+');
             // Route::delete('/clients/{id}', [ClientController::class, 'destroy'])->where('id', '[0-9]+');
+
+            //route efecty categorie 
+            Route::get(
+    '/efectyCategory/{date}/{datetwo}/{category}',
+    [FactureController::class, 'efectyCategory']
+);
+           
         });
     });
 });

@@ -1,25 +1,22 @@
 <template>
     <div v-if="status">
         <div class="row">
-            <div class="col-lg-4 col-xs-12 col-sm-12 col-md-12">
-                <div
-                    class="alert alert-success alert-dismissible fade show"
-                    role="alert"
-                >
-                    <strong>Hola :)</strong> Estas son las ventas del dia
-                    <button
-                        type="button"
-                        class="close"
-                        data-dismiss="alert"
-                        aria-label="Close"
-                    >
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
+            <div
+                class="alert text-white mt-3 col-12"
+                role="alert"
+                style="
+                    background-color: #a791eb;
+                    border: none;
+                    border-radius: 10px;
+                    padding: 15px 20px;
+                    font-weight: 600;
+                "
+            >
+                <i class="fas fa-chart-line mr-2"></i>
+                VENTAS DEL DÍA
             </div>
         </div>
-
-        <div class="row">
+        <!-- <div class="row">
             <div class="col-lg-3">
                 <div class="input-group">
                     <input
@@ -30,10 +27,18 @@
                     />
                     <div class="input-group-append">
                         <button
-                            class="btn btn-outline-secondary btn-sm"
+                            class="btn btn-sm text-white"
+                            style="
+                                background-color: #1b1b1f;
+                                border: 1px solid #1b1b1f;
+                                border-radius: 7px;
+                                padding: 6px 15px;
+                                font-weight: 600;
+                            "
                             @click="getDate()"
                             type="button"
                         >
+                            <i class="fas fa-search mr-1"></i>
                             Buscar
                         </button>
                     </div>
@@ -65,7 +70,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <div class="table-responsive">
             <VTable
@@ -73,10 +78,10 @@
                 :page-size="5"
                 :currentPage.sync="currentPage"
                 @totalPagesChanged="totalPages = $event"
-                class="table table-striped table-borderless mt-3"
+                class="table mt-3"
             >
                 <template #head>
-                    <tr style="color: #fff; background: black">
+                    <tr>
                         <th>#</th>
                         <th>Total</th>
                         <th>E</th>
@@ -86,7 +91,7 @@
                         <th>Estado</th>
                         <th>POS</th>
                         <th>Fac</th>
-                        <th>D</th>
+
                         <th>E</th>
                     </tr>
                 </template>
@@ -100,7 +105,7 @@
                             <i class="fi fi-dollar"></i>
                         </td>
                         <td v-else>{{ row.type_sale }}</td>
-                        <th>{{ row.name }}</th>
+                        <td>{{ row.name }}</td>
                         <td v-if="row.status">
                             <span class="badge badge-success">Pagado</span>
                         </td>
@@ -118,16 +123,6 @@
                             <Modal-Fac v-bind:cod="row.id"></Modal-Fac>
                         </td>
 
-                        <td>
-                            <button
-                                v-can="'enviar factura'"
-                                type="button"
-                                @click="emailFac(row.id)"
-                                class="btn bg-primary btn-sm"
-                            >
-                                <i class="fi fi-skype"></i>
-                            </button>
-                        </td>
                         <td v-can="'eliminar factura'">
                             <button
                                 type="button"
@@ -183,7 +178,7 @@
                 </table>
             </div>
             <div class="col-lg-2">
-                <table class="table table-bordered table-dark">
+                <table class="table">
                     <tbody>
                         <tr>
                             <td>Banco total</td>

@@ -88,7 +88,7 @@
                         :page-size="10"
                         :currentPage.sync="currentPage"
                         @totalPagesChanged="totalPages = $event"
-                        class="table table-dark"
+                        class="table"
                     >
                         <template #head>
                             <tr>
@@ -126,7 +126,7 @@
                 </div>
             </div>
             <div class="col-lg-6 col-xs-12 col-sm-12">
-                <table class="table table-dark mt-3">
+                <table class="table mt-3">
                     <thead>
                         <tr>
                             <th scope="col">Vendedor</th>
@@ -144,50 +144,54 @@
         </div>
         <div class="row">
             <div class="col-lg-3">
-                <div
-                    class="alert alert-dark"
-                    v-for="(item, index) in gaintot"
-                    :key="'b' + index"
-                    role="alert"
-                >
-                    <p>TOTAL VENTA ${{ item.gaintot | currency }}</p>
-                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>TOTAL VENTA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            v-for="(item, index) in gaintot"
+                            :key="'venta' + index"
+                        >
+                            <td>
+                                <strong style="font-size: 22px">
+                                    $ {{ item.gaintot | currency }}
+                                </strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
+
             <div class="col-lg-3">
-                <div
-                    class="alert alert-dark"
-                    v-for="(item, index) in gaintotf"
-                    :key="'b' + index"
-                    role="alert"
-                >
-                    <p>TOT GANANCIA ${{ item.gain | currency }}</p>
-                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>TOTAL GANANCIA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            v-for="(item, index) in gaintotf"
+                            :key="'ganancia' + index"
+                        >
+                            <td>
+                                <strong style="font-size: 22px; color: #198754">
+                                    $ {{ item.gain | currency }}
+                                </strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-        </div>
-
-        <div class="row">
-            <div class="col-lg-6 col-md-6 col-12">
-                <div class="alert alert-primary" role="alert">
-                    TOTAL por cuenta bancaria
-                </div>
-            </div>
-        </div>
-
-        <div v-if="this.datetwo != ''">
-            <select @click="getDatePayment()" v-model="form.type_payment">
-                <option v-for="item in money" :key="item.id" :value="item.name">
-                    {{ item.name }}
-                </option>
-            </select>
-            <select @click="getDatePayment()" v-model="form.type_payment">
-                <option value="1">efectivo</option>
-            </select>
         </div>
 
         <div class="row mt-3">
             <div class="col-lg-6">
                 <div
-                    class="alert alert-dark"
+                    class="alert"
                     v-for="(item, index) in gaintotPayment"
                     :key="'b' + index"
                     role="alert"
@@ -195,6 +199,25 @@
                     <p>TOT HOY ${{ item.gaintotp | currency }}</p>
                 </div>
             </div>
+        </div>
+        <div class="col-lg-6">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>MEDIO DE PAGO</th>
+                        <th class="text-right">TOTAL</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr v-for="(item, index) in efectyCategory" :key="index">
+                        <td>{{ item.medio_pago }}</td>
+                        <td class="text-right">
+                            <strong>$ {{ item.total | currency }}</strong>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </template>
@@ -229,6 +252,7 @@ export default {
             "usertot",
             "categories",
             "money",
+            "efectyCategory",
         ]),
     },
     created() {
@@ -268,9 +292,17 @@ export default {
                 prop2: this.datetwo,
                 type: this.form.type,
             };
+
             this.$store.dispatch("Gainactions", obj);
             this.$store.dispatch("Gaintotactions", obj);
             this.$store.dispatch("Gaintotfactions", obj);
+
+            // CONSULTAR EFECTIVO POR CATEGORIA
+            this.$store.dispatch("EfectyCategoryactions", {
+                prop1: this.date,
+                prop2: this.datetwo,
+                category: this.form.type,
+            });
         },
         getDatePayment() {
             let obj = {
@@ -280,6 +312,12 @@ export default {
                 type2: this.form.type,
             };
             this.$store.dispatch("GaintotPaymentactions", obj);
+            //efectivo
+            this.$store.dispatch("EfectyCategoryactions", {
+                prop1: this.date,
+                prop2: this.datetwo,
+                category: this.form.type,
+            });
         },
 
         getDateUser() {

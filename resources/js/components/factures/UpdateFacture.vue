@@ -129,11 +129,7 @@
                     placeholder="Buscar factura"
                 />
             </div>
-            <VTable
-                :data="factures"
-                :filters="filters"
-                class="table table-striped table-dark table-borderless mt-3"
-            >
+            <VTable :data="factures" :filters="filters" class="table mt-3">
                 <template #head>
                     <tr>
                         <th>#</th>

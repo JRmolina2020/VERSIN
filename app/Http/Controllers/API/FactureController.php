@@ -266,4 +266,40 @@ class FactureController extends Controller
         ])->save();
         return response()->json(['message' => 'La factura ha sido modificada'], 201);
     }
+
+ 
+public function efectyCategory($date, $datetwo, $category)
+{
+    $result = DB::table('factures as f')
+        ->join('facture_details as fd', 'fd.facture_id', '=', 'f.id')
+        ->join('products as p', 'p.id', '=', 'fd.product_id')
+        ->where('p.categorie_id', $category)
+        ->whereBetween('f.date_facture', [$date, $datetwo])
+        ->selectRaw("
+            'Efectivo' AS medio_pago,
+            SUM(f.efecty) AS total
+        ")
+        ->where('f.efecty', '>', 0)
+        ->groupByRaw("'Efectivo'")
+
+        ->unionAll(
+            DB::table('factures as f')
+                ->join('facture_details as fd', 'fd.facture_id', '=', 'f.id')
+                ->join('products as p', 'p.id', '=', 'fd.product_id')
+                ->where('p.categorie_id', $category)
+                ->whereBetween('f.date_facture', [$date, $datetwo])
+                ->where('f.other', '>', 0)
+                ->selectRaw("
+                    f.type_sale AS medio_pago,
+                    SUM(f.other) AS total
+                ")
+                ->groupBy('f.type_sale')
+        )
+        ->get();
+
+    return response()->json($result);
+}
+
+
+    
 }

@@ -2674,14 +2674,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   data: function data() {
@@ -3754,11 +3746,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
-//
-//
-//
-//
-//
 
 
 
@@ -4531,6 +4518,36 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -4571,7 +4588,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         other: 0,
         note: "",
         status: 1,
-        user: 0,
+        user: 1,
         type_sale: 1,
         dataDetails: []
       }
@@ -4800,7 +4817,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.formFacture.other = 0;
       this.formFacture.note = "";
       this.formFacture.status = 1;
-      this.formFacture.user = "";
+      this.formFacture.user = 1;
       this.formFacture.type_sale = "Bancolombia";
       this.formFacture.dataDetails = [];
       this.price = [];
@@ -4884,10 +4901,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
 //
 //
 //
@@ -5396,6 +5409,29 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -5419,7 +5455,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     };
   },
-  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["gain", "gaintot", "gaintotf", "gaintotPayment", "usertot", "categories", "money"])),
+  computed: _objectSpread({}, (0,vuex__WEBPACK_IMPORTED_MODULE_1__.mapState)(["gain", "gaintot", "gaintotf", "gaintotPayment", "usertot", "categories", "money", "efectyCategory"])),
   created: function created() {
     this.getList();
     this.getListUser();
@@ -5458,7 +5494,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       };
       this.$store.dispatch("Gainactions", obj);
       this.$store.dispatch("Gaintotactions", obj);
-      this.$store.dispatch("Gaintotfactions", obj);
+      this.$store.dispatch("Gaintotfactions", obj); // CONSULTAR EFECTIVO POR CATEGORIA
+
+      this.$store.dispatch("EfectyCategoryactions", {
+        prop1: this.date,
+        prop2: this.datetwo,
+        category: this.form.type
+      });
     },
     getDatePayment: function getDatePayment() {
       var obj = {
@@ -5467,7 +5509,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         type: this.form.type_payment,
         type2: this.form.type
       };
-      this.$store.dispatch("GaintotPaymentactions", obj);
+      this.$store.dispatch("GaintotPaymentactions", obj); //efectivo
+
+      this.$store.dispatch("EfectyCategoryactions", {
+        prop1: this.date,
+        prop2: this.datetwo,
+        category: this.form.type
+      });
     },
     getDateUser: function getDateUser() {
       var obj = {
@@ -5533,12 +5581,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -6047,6 +6089,23 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   $_veeValidate: {
     validator: "new"
@@ -6057,27 +6116,37 @@ __webpack_require__.r(__webpack_exports__);
       url: "login",
       submitted: true,
       status: true,
+      showWelcome: true,
       form: {
         email: null,
         password: null
       }
     };
   },
+  created: function created() {
+    var _this = this;
+
+    setTimeout(function () {
+      _this.showWelcome = false;
+    }, 2000);
+  },
   methods: {
     login: function login() {
-      var _this = this;
+      var _this2 = this;
 
       this.$validator.validate().then(function (valid) {
         if (valid) {
-          axios.post(_this.url, _this.form).then(function (response) {
+          _this2.status = false;
+          axios.post(_this2.url, _this2.form).then(function (response) {
             window.location.replace("/facturas");
-            _this.status = false;
           })["catch"](function (error) {
-            _this.form.password = null;
+            _this2.form.password = null;
+            _this2.status = true;
             Swal.fire({
               icon: "error",
               title: "Oopss...",
-              text: "Verifique las credenciales de ingreso"
+              text: "Verifique las credenciales de ingreso",
+              confirmButtonColor: "#6f42c1"
             });
           });
         }
@@ -6800,11 +6869,6 @@ function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { va
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
-//
-//
-//
-//
-//
 //
 //
 //
@@ -9184,6 +9248,8 @@ vue__WEBPACK_IMPORTED_MODULE_1__["default"].use(vuex__WEBPACK_IMPORTED_MODULE_2_
     income: [],
     incometot: [],
     status: false,
+    efectyCategory: [],
+    urlefectyCategory: "/api/efectyCategory",
     urlusers: "/api/users",
     urlroles: "/api/roles",
     urlpermissions: "/api/permissions",
@@ -9282,6 +9348,9 @@ vue__WEBPACK_IMPORTED_MODULE_1__["default"].use(vuex__WEBPACK_IMPORTED_MODULE_2_
     },
     IncomeTwomutations: function IncomeTwomutations(state, item) {
       state.incometot = item;
+    },
+    EfectyCategorymutations: function EfectyCategorymutations(state, item) {
+      state.efectyCategory = item;
     }
   },
   actions: {
@@ -10052,6 +10121,38 @@ vue__WEBPACK_IMPORTED_MODULE_1__["default"].use(vuex__WEBPACK_IMPORTED_MODULE_2_
             }
           }
         }, _callee24, null, [[1, 9]]);
+      }))();
+    },
+    EfectyCategoryactions: function EfectyCategoryactions(_ref25, obj) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee25() {
+        var commit, state, response;
+        return _regeneratorRuntime().wrap(function _callee25$(_context25) {
+          while (1) {
+            switch (_context25.prev = _context25.next) {
+              case 0:
+                commit = _ref25.commit, state = _ref25.state;
+                _context25.prev = 1;
+                _context25.next = 4;
+                return axios__WEBPACK_IMPORTED_MODULE_0___default().get("".concat(state.urlefectyCategory, "/").concat(obj.prop1, "/").concat(obj.prop2, "/").concat(obj.category));
+
+              case 4:
+                response = _context25.sent;
+                commit("EfectyCategorymutations", response.data);
+                state.status = true;
+                _context25.next = 12;
+                break;
+
+              case 9:
+                _context25.prev = 9;
+                _context25.t0 = _context25["catch"](1);
+                console.log(_context25.t0);
+
+              case 12:
+              case "end":
+                return _context25.stop();
+            }
+          }
+        }, _callee25, null, [[1, 9]]);
       }))();
     }
   }
@@ -83686,7 +83787,7 @@ var render = function () {
         { staticClass: "table-responsive" },
         [
           _c("VTable", {
-            staticClass: "table table-dark",
+            staticClass: "table",
             attrs: {
               data: _vm.bills,
               filters: _vm.filters,
@@ -84224,28 +84325,6 @@ var render = function () {
                           },
                         },
                         [_c("i", { staticClass: "fi fi-eye" })]
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "button",
-                        {
-                          directives: [
-                            {
-                              name: "can",
-                              rawName: "v-can",
-                              value: "eliminar cliente",
-                              expression: "'eliminar cliente'",
-                            },
-                          ],
-                          staticClass: "btn bg-danger btn-sm",
-                          attrs: { type: "button" },
-                          on: {
-                            click: function ($event) {
-                              return _vm.destroy(row.id)
-                            },
-                          },
-                        },
-                        [_c("i", { staticClass: "fi fi-trash" })]
                       ),
                     ]),
                   ])
@@ -85435,129 +85514,12 @@ var render = function () {
     ? _c("div", [
         _vm._m(0),
         _vm._v(" "),
-        _c("div", { staticClass: "row" }, [
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("div", { staticClass: "input-group" }, [
-              _c("input", {
-                directives: [
-                  {
-                    name: "model",
-                    rawName: "v-model",
-                    value: _vm.date,
-                    expression: "date",
-                  },
-                ],
-                staticClass: "form-control form-control-sm",
-                attrs: { type: "date", placeholder: ".form-control-sm" },
-                domProps: { value: _vm.date },
-                on: {
-                  input: function ($event) {
-                    if ($event.target.composing) {
-                      return
-                    }
-                    _vm.date = $event.target.value
-                  },
-                },
-              }),
-              _vm._v(" "),
-              _c("div", { staticClass: "input-group-append" }, [
-                _c(
-                  "button",
-                  {
-                    staticClass: "btn btn-outline-secondary btn-sm",
-                    attrs: { type: "button" },
-                    on: {
-                      click: function ($event) {
-                        return _vm.getDate()
-                      },
-                    },
-                  },
-                  [
-                    _vm._v(
-                      "\n                        Buscar\n                    "
-                    ),
-                  ]
-                ),
-              ]),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c("div", { staticClass: "col-lg-3" }, [
-            _c("div", { staticClass: "input-group" }, [
-              _c(
-                "select",
-                {
-                  directives: [
-                    {
-                      name: "model",
-                      rawName: "v-model",
-                      value: _vm.search_sale,
-                      expression: "search_sale",
-                    },
-                  ],
-                  staticClass: "form-control form-control-sm",
-                  attrs: { required: "" },
-                  on: {
-                    change: function ($event) {
-                      var $$selectedVal = Array.prototype.filter
-                        .call($event.target.options, function (o) {
-                          return o.selected
-                        })
-                        .map(function (o) {
-                          var val = "_value" in o ? o._value : o.value
-                          return val
-                        })
-                      _vm.search_sale = $event.target.multiple
-                        ? $$selectedVal
-                        : $$selectedVal[0]
-                    },
-                  },
-                },
-                _vm._l(_vm.moneySingle, function (item, index) {
-                  return _c(
-                    "option",
-                    { key: index, domProps: { value: item.name } },
-                    [
-                      _vm._v(
-                        "\n                        " +
-                          _vm._s(item.name) +
-                          "\n                    "
-                      ),
-                    ]
-                  )
-                }),
-                0
-              ),
-              _vm._v(" "),
-              _c("div", { staticClass: "input-group-append" }, [
-                _c(
-                  "button",
-                  {
-                    staticClass: "btn btn-success btn-sm",
-                    attrs: { type: "button" },
-                    on: {
-                      click: function ($event) {
-                        return _vm.getTypeSale()
-                      },
-                    },
-                  },
-                  [
-                    _vm._v(
-                      "\n                        Buscar\n                    "
-                    ),
-                  ]
-                ),
-              ]),
-            ]),
-          ]),
-        ]),
-        _vm._v(" "),
         _c(
           "div",
           { staticClass: "table-responsive" },
           [
             _c("VTable", {
-              staticClass: "table table-striped table-borderless mt-3",
+              staticClass: "table mt-3",
               attrs: {
                 data: _vm.factures,
                 "page-size": 5,
@@ -85580,35 +85542,27 @@ var render = function () {
                     key: "head",
                     fn: function () {
                       return [
-                        _c(
-                          "tr",
-                          {
-                            staticStyle: { color: "#fff", background: "black" },
-                          },
-                          [
-                            _c("th", [_vm._v("#")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Total")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("E")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("O")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Banco")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Vendedor")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Estado")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("POS")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("Fac")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("D")]),
-                            _vm._v(" "),
-                            _c("th", [_vm._v("E")]),
-                          ]
-                        ),
+                        _c("tr", [
+                          _c("th", [_vm._v("#")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("Total")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("E")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("O")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("Banco")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("Vendedor")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("Estado")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("POS")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("Fac")]),
+                          _vm._v(" "),
+                          _c("th", [_vm._v("E")]),
+                        ]),
                       ]
                     },
                     proxy: true,
@@ -85639,7 +85593,7 @@ var render = function () {
                               ])
                             : _c("td", [_vm._v(_vm._s(row.type_sale))]),
                           _vm._v(" "),
-                          _c("th", [_vm._v(_vm._s(row.name))]),
+                          _c("td", [_vm._v(_vm._s(row.name))]),
                           _vm._v(" "),
                           row.status
                             ? _c("td", [
@@ -85676,30 +85630,6 @@ var render = function () {
                             1
                           ),
                           _vm._v(" "),
-                          _c("td", [
-                            _c(
-                              "button",
-                              {
-                                directives: [
-                                  {
-                                    name: "can",
-                                    rawName: "v-can",
-                                    value: "enviar factura",
-                                    expression: "'enviar factura'",
-                                  },
-                                ],
-                                staticClass: "btn bg-primary btn-sm",
-                                attrs: { type: "button" },
-                                on: {
-                                  click: function ($event) {
-                                    return _vm.emailFac(row.id)
-                                  },
-                                },
-                              },
-                              [_c("i", { staticClass: "fi fi-skype" })]
-                            ),
-                          ]),
-                          _vm._v(" "),
                           _c(
                             "td",
                             {
@@ -85735,7 +85665,7 @@ var render = function () {
                 ],
                 null,
                 false,
-                3214634375
+                3878616491
               ),
             }),
             _vm._v(" "),
@@ -85803,7 +85733,7 @@ var render = function () {
           ]),
           _vm._v(" "),
           _c("div", { staticClass: "col-lg-2" }, [
-            _c("table", { staticClass: "table table-bordered table-dark" }, [
+            _c("table", { staticClass: "table" }, [
               _vm._m(3),
               _vm._v(" "),
               _c(
@@ -85841,31 +85771,24 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("div", { staticClass: "row" }, [
-      _c("div", { staticClass: "col-lg-4 col-xs-12 col-sm-12 col-md-12" }, [
-        _c(
-          "div",
-          {
-            staticClass: "alert alert-success alert-dismissible fade show",
-            attrs: { role: "alert" },
+      _c(
+        "div",
+        {
+          staticClass: "alert text-white mt-3 col-12",
+          staticStyle: {
+            "background-color": "#a791eb",
+            border: "none",
+            "border-radius": "10px",
+            padding: "15px 20px",
+            "font-weight": "600",
           },
-          [
-            _c("strong", [_vm._v("Hola :)")]),
-            _vm._v(" Estas son las ventas del dia\n                "),
-            _c(
-              "button",
-              {
-                staticClass: "close",
-                attrs: {
-                  type: "button",
-                  "data-dismiss": "alert",
-                  "aria-label": "Close",
-                },
-              },
-              [_c("span", { attrs: { "aria-hidden": "true" } }, [_vm._v("×")])]
-            ),
-          ]
-        ),
-      ]),
+          attrs: { role: "alert" },
+        },
+        [
+          _c("i", { staticClass: "fas fa-chart-line mr-2" }),
+          _vm._v("\n            VENTAS DEL DÍA\n        "),
+        ]
+      ),
     ])
   },
   function () {
@@ -85919,28 +85842,11 @@ var render = function () {
   var _c = _vm._self._c || _h
   return _c("div", [
     _c("div", { staticClass: "row" }, [
-      _c("div", {}, [
-        _c(
-          "button",
-          {
-            staticClass: "btn btn-primary prod",
-            attrs: {
-              type: "button",
-              "data-toggle": "modal",
-              "data-target": "#exampleDetail",
-            },
-          },
-          [_vm._v("\n                Productos\n            ")]
-        ),
-        _vm._v(" "),
-        _c("span", { staticClass: "badge badge-warning" }, [
-          _vm._v("PF " + _vm._s(_vm.sumProducts)),
-        ]),
-      ]),
+      _vm._m(0),
       _vm._v(" "),
       _c("div", { staticClass: "table-responsive mt-3" }, [
-        _c("table", { staticClass: "table table-striped table-dark" }, [
-          _vm._m(0),
+        _c("table", { staticClass: "table" }, [
+          _vm._m(1),
           _vm._v(" "),
           _c(
             "tbody",
@@ -86746,6 +86652,28 @@ var render = function () {
           ]),
         ]),
         _vm._v(" "),
+        _c(
+          "span",
+          {
+            staticClass: "badge text-white mt-2",
+            staticStyle: {
+              "background-color": "#1b1b1f",
+              "font-size": "10px",
+              padding: "5px 9px",
+              "border-radius": "6px",
+              "font-weight": "600",
+            },
+          },
+          [
+            _c("i", { staticClass: "fas fa-shopping-cart mr-1" }),
+            _vm._v(
+              "\n            PRODUCTOS: " +
+                _vm._s(_vm.sumProducts) +
+                "\n        "
+            ),
+          ]
+        ),
+        _vm._v(" "),
         _c("div", { staticClass: "row" }, [
           !_vm.send
             ? _c(
@@ -86771,10 +86699,18 @@ var render = function () {
                 _c(
                   "button",
                   {
-                    staticClass: "btn btn btn-primary btn-sm mt-3",
+                    staticClass: "btn btn-sm mt-3 text-white",
+                    staticStyle: {
+                      "background-color": "#1b1b1f",
+                      border: "none",
+                      "border-radius": "8px",
+                      padding: "9px 18px",
+                      "font-weight": "600",
+                    },
                     attrs: { type: "submit", disabled: _vm.errors.any() },
                   },
                   [
+                    _c("i", { staticClass: "fas fa-save mr-1" }),
                     _vm._v(
                       "\n                    Guardar venta\n                "
                     ),
@@ -87117,6 +87053,35 @@ var render = function () {
   ])
 }
 var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", {}, [
+      _c(
+        "button",
+        {
+          staticClass: "btn prod text-white",
+          staticStyle: {
+            "background-color": "#6f42c1",
+            border: "none",
+            "border-radius": "8px",
+            padding: "8px 18px",
+            "font-weight": "600",
+          },
+          attrs: {
+            type: "button",
+            "data-toggle": "modal",
+            "data-target": "#exampleDetail",
+          },
+        },
+        [
+          _c("i", { staticClass: "fas fa-box-open mr-1" }),
+          _vm._v("\n                Productos\n            "),
+        ]
+      ),
+    ])
+  },
   function () {
     var _vm = this
     var _h = _vm.$createElement
@@ -87494,7 +87459,7 @@ var render = function () {
         ]),
         _vm._v(" "),
         _c("VTable", {
-          staticClass: "table table-striped table-dark table-borderless mt-3",
+          staticClass: "table mt-3",
           attrs: { data: _vm.factures, filters: _vm.filters },
           scopedSlots: _vm._u([
             {
@@ -87820,7 +87785,7 @@ var render = function () {
           { staticClass: "table-responsive mt-3" },
           [
             _c("VTable", {
-              staticClass: "table table-dark",
+              staticClass: "table",
               attrs: {
                 data: _vm.gain,
                 filters: _vm.filters,
@@ -87972,7 +87937,7 @@ var render = function () {
       ]),
       _vm._v(" "),
       _c("div", { staticClass: "col-lg-6 col-xs-12 col-sm-12" }, [
-        _c("table", { staticClass: "table table-dark mt-3" }, [
+        _c("table", { staticClass: "table mt-3" }, [
           _vm._m(0),
           _vm._v(" "),
           _c(
@@ -87991,139 +87956,58 @@ var render = function () {
     ]),
     _vm._v(" "),
     _c("div", { staticClass: "row" }, [
-      _c(
-        "div",
-        { staticClass: "col-lg-3" },
-        _vm._l(_vm.gaintot, function (item, index) {
-          return _c(
-            "div",
-            {
-              key: "b" + index,
-              staticClass: "alert alert-dark",
-              attrs: { role: "alert" },
-            },
-            [
-              _c("p", [
-                _vm._v(
-                  "TOTAL VENTA $" + _vm._s(_vm._f("currency")(item.gaintot))
-                ),
-              ]),
-            ]
-          )
-        }),
-        0
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-lg-3" },
-        _vm._l(_vm.gaintotf, function (item, index) {
-          return _c(
-            "div",
-            {
-              key: "b" + index,
-              staticClass: "alert alert-dark",
-              attrs: { role: "alert" },
-            },
-            [
-              _c("p", [
-                _vm._v(
-                  "TOT GANANCIA $" + _vm._s(_vm._f("currency")(item.gain))
-                ),
-              ]),
-            ]
-          )
-        }),
-        0
-      ),
-    ]),
-    _vm._v(" "),
-    _vm._m(1),
-    _vm._v(" "),
-    this.datetwo != ""
-      ? _c("div", [
+      _c("div", { staticClass: "col-lg-3" }, [
+        _c("table", { staticClass: "table" }, [
+          _vm._m(1),
+          _vm._v(" "),
           _c(
-            "select",
-            {
-              directives: [
-                {
-                  name: "model",
-                  rawName: "v-model",
-                  value: _vm.form.type_payment,
-                  expression: "form.type_payment",
-                },
-              ],
-              on: {
-                click: function ($event) {
-                  return _vm.getDatePayment()
-                },
-                change: function ($event) {
-                  var $$selectedVal = Array.prototype.filter
-                    .call($event.target.options, function (o) {
-                      return o.selected
-                    })
-                    .map(function (o) {
-                      var val = "_value" in o ? o._value : o.value
-                      return val
-                    })
-                  _vm.$set(
-                    _vm.form,
-                    "type_payment",
-                    $event.target.multiple ? $$selectedVal : $$selectedVal[0]
-                  )
-                },
-              },
-            },
-            _vm._l(_vm.money, function (item) {
-              return _c(
-                "option",
-                { key: item.id, domProps: { value: item.name } },
-                [
-                  _vm._v(
-                    "\n                " + _vm._s(item.name) + "\n            "
-                  ),
-                ]
-              )
+            "tbody",
+            _vm._l(_vm.gaintot, function (item, index) {
+              return _c("tr", { key: "venta" + index }, [
+                _c("td", [
+                  _c("strong", { staticStyle: { "font-size": "22px" } }, [
+                    _vm._v(
+                      "\n                                $ " +
+                        _vm._s(_vm._f("currency")(item.gaintot)) +
+                        "\n                            "
+                    ),
+                  ]),
+                ]),
+              ])
             }),
             0
           ),
+        ]),
+      ]),
+      _vm._v(" "),
+      _c("div", { staticClass: "col-lg-3" }, [
+        _c("table", { staticClass: "table" }, [
+          _vm._m(2),
           _vm._v(" "),
           _c(
-            "select",
-            {
-              directives: [
-                {
-                  name: "model",
-                  rawName: "v-model",
-                  value: _vm.form.type_payment,
-                  expression: "form.type_payment",
-                },
-              ],
-              on: {
-                click: function ($event) {
-                  return _vm.getDatePayment()
-                },
-                change: function ($event) {
-                  var $$selectedVal = Array.prototype.filter
-                    .call($event.target.options, function (o) {
-                      return o.selected
-                    })
-                    .map(function (o) {
-                      var val = "_value" in o ? o._value : o.value
-                      return val
-                    })
-                  _vm.$set(
-                    _vm.form,
-                    "type_payment",
-                    $event.target.multiple ? $$selectedVal : $$selectedVal[0]
-                  )
-                },
-              },
-            },
-            [_c("option", { attrs: { value: "1" } }, [_vm._v("efectivo")])]
+            "tbody",
+            _vm._l(_vm.gaintotf, function (item, index) {
+              return _c("tr", { key: "ganancia" + index }, [
+                _c("td", [
+                  _c(
+                    "strong",
+                    { staticStyle: { "font-size": "22px", color: "#198754" } },
+                    [
+                      _vm._v(
+                        "\n                                $ " +
+                          _vm._s(_vm._f("currency")(item.gain)) +
+                          "\n                            "
+                      ),
+                    ]
+                  ),
+                ]),
+              ])
+            }),
+            0
           ),
-        ])
-      : _vm._e(),
+        ]),
+      ]),
+    ]),
     _vm._v(" "),
     _c("div", { staticClass: "row mt-3" }, [
       _c(
@@ -88134,7 +88018,7 @@ var render = function () {
             "div",
             {
               key: "b" + index,
-              staticClass: "alert alert-dark",
+              staticClass: "alert",
               attrs: { role: "alert" },
             },
             [
@@ -88146,6 +88030,28 @@ var render = function () {
         }),
         0
       ),
+    ]),
+    _vm._v(" "),
+    _c("div", { staticClass: "col-lg-6" }, [
+      _c("table", { staticClass: "table" }, [
+        _vm._m(3),
+        _vm._v(" "),
+        _c(
+          "tbody",
+          _vm._l(_vm.efectyCategory, function (item, index) {
+            return _c("tr", { key: index }, [
+              _c("td", [_vm._v(_vm._s(item.medio_pago))]),
+              _vm._v(" "),
+              _c("td", { staticClass: "text-right" }, [
+                _c("strong", [
+                  _vm._v("$ " + _vm._s(_vm._f("currency")(item.total))),
+                ]),
+              ]),
+            ])
+          }),
+          0
+        ),
+      ]),
     ]),
   ])
 }
@@ -88166,13 +88072,23 @@ var staticRenderFns = [
     var _vm = this
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "row" }, [
-      _c("div", { staticClass: "col-lg-6 col-md-6 col-12" }, [
-        _c(
-          "div",
-          { staticClass: "alert alert-primary", attrs: { role: "alert" } },
-          [_vm._v("\n                TOTAL por cuenta bancaria\n            ")]
-        ),
+    return _c("thead", [_c("tr", [_c("th", [_vm._v("TOTAL VENTA")])])])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [_c("tr", [_c("th", [_vm._v("TOTAL GANANCIA")])])])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("thead", [
+      _c("tr", [
+        _c("th", [_vm._v("MEDIO DE PAGO")]),
+        _vm._v(" "),
+        _c("th", { staticClass: "text-right" }, [_vm._v("TOTAL")]),
       ]),
     ])
   },
@@ -88240,12 +88156,6 @@ var render = function () {
       "div",
       { staticClass: "table-responsive" },
       [
-        _c(
-          "div",
-          { staticClass: "alert alert-warning", attrs: { role: "alert" } },
-          [_vm._v("\n            Consulta por fecha\n        ")]
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "input-group mt-3" }, [
           _c("input", {
             directives: [
@@ -88287,7 +88197,7 @@ var render = function () {
         ]),
         _vm._v(" "),
         _c("VTable", {
-          staticClass: "table table-dark mt-3",
+          staticClass: "table mt-3",
           attrs: { data: _vm.income },
           scopedSlots: _vm._u([
             {
@@ -88364,12 +88274,6 @@ var render = function () {
         }),
       ],
       1
-    ),
-    _vm._v(" "),
-    _c(
-      "div",
-      { staticClass: "alert alert-primary", attrs: { role: "alert" } },
-      [_vm._v("\n        Consulta en rango de fecha\n    ")]
     ),
     _vm._v(" "),
     _c(
@@ -88463,7 +88367,7 @@ var render = function () {
         ]),
         _vm._v(" "),
         _c("VTable", {
-          staticClass: "table table-borderless table-dark mt-3",
+          staticClass: "table mt-3",
           attrs: {
             data: _vm.incometot,
             filters: _vm.filters,
@@ -88880,6 +88784,10 @@ var render = function () {
     },
     [
       _c("div", { staticClass: "form-group" }, [
+        _c("label", { staticClass: "login-label" }, [
+          _vm._v("Correo electrónico"),
+        ]),
+        _vm._v(" "),
         _c("input", {
           directives: [
             {
@@ -88895,11 +88803,15 @@ var render = function () {
               expression: "form.email",
             },
           ],
-          staticClass: "form-control input-sm",
+          staticClass: "form-control login-input",
           class: {
             "is-invalid": _vm.submitted && _vm.errors.has("email"),
           },
-          attrs: { type: "email", placeholder: "Email", name: "email" },
+          attrs: {
+            type: "email",
+            placeholder: "Ingresa tu correo",
+            name: "email",
+          },
           domProps: { value: _vm.form.email },
           on: {
             input: function ($event) {
@@ -88923,6 +88835,8 @@ var render = function () {
       ]),
       _vm._v(" "),
       _c("div", { staticClass: "form-group" }, [
+        _c("label", { staticClass: "login-label" }, [_vm._v("Contraseña")]),
+        _vm._v(" "),
         _c("input", {
           directives: [
             {
@@ -88938,14 +88852,14 @@ var render = function () {
               expression: "'required|max:15|min:3'",
             },
           ],
-          staticClass: "form-control input-sm",
+          staticClass: "form-control login-input",
           class: {
             "is-invalid": _vm.submitted && _vm.errors.has("password"),
           },
           attrs: {
             type: "password",
             name: "password",
-            placeholder: "Password",
+            placeholder: "Ingresa tu contraseña",
           },
           domProps: { value: _vm.form.password },
           on: {
@@ -88971,31 +88885,51 @@ var render = function () {
       _vm._v(" "),
       _c("div", { staticClass: "row" }, [
         _vm.status
-          ? _c("div", { staticClass: "col-4" }, [
+          ? _c("div", { staticClass: "col-12" }, [
               _c(
                 "button",
                 {
-                  staticClass: "btn btn-primary btn-block",
+                  staticClass: "btn btn-block login-button",
                   attrs: { type: "submit", disabled: _vm.errors.any() },
                 },
-                [_vm._v("\n                Ingresar\n            ")]
+                [
+                  _c("i", { staticClass: "fas fa-sign-in-alt mr-2" }),
+                  _vm._v("\n                Ingresar\n            "),
+                ]
               ),
             ])
-          : _c("div", { staticClass: "col-12" }, [
-              _c(
-                "div",
-                {
-                  staticClass: "alert alert-success",
-                  attrs: { role: "alert" },
-                },
-                [_vm._v("Ingresando")]
-              ),
-            ]),
+          : _c("div", { staticClass: "col-12" }, [_vm._m(0)]),
       ]),
-    ]
+      _vm._v(" "),
+      _c("transition", { attrs: { name: "fade" } }, [
+        _vm.showWelcome
+          ? _c(
+              "div",
+              { staticClass: "welcome-alert mt-3", attrs: { role: "alert" } },
+              [
+                _c("i", { staticClass: "fas fa-hand-sparkles mr-2" }),
+                _vm._v(
+                  "\n            ¡Bienvenido! Nos alegra tenerte de vuelta.\n        "
+                ),
+              ]
+            )
+          : _vm._e(),
+      ]),
+    ],
+    1
   )
 }
-var staticRenderFns = []
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "alert login-loading" }, [
+      _c("span", { staticClass: "spinner-border spinner-border-sm mr-2" }),
+      _vm._v("\n                Ingresando al sistema...\n            "),
+    ])
+  },
+]
 render._withStripped = true
 
 
@@ -89918,21 +89852,86 @@ var render = function () {
                         _vm._v("Nombre"),
                       ]),
                       _vm._v(" "),
-                      _c("th", [_vm._v("Stock")]),
+                      _c(
+                        "th",
+                        {
+                          directives: [
+                            {
+                              name: "can",
+                              rawName: "v-can",
+                              value: "gestion producto",
+                              expression: "'gestion producto'",
+                            },
+                          ],
+                        },
+                        [_vm._v("Stock")]
+                      ),
                       _vm._v(" "),
-                      _c("th", [_vm._v("Costo")]),
+                      _c(
+                        "th",
+                        {
+                          directives: [
+                            {
+                              name: "can",
+                              rawName: "v-can",
+                              value: "gestion producto",
+                              expression: "'gestion producto'",
+                            },
+                          ],
+                        },
+                        [_vm._v("Costo")]
+                      ),
                       _vm._v(" "),
                       _c("th", [_vm._v("Precio M")]),
                       _vm._v(" "),
                       _c("th", [_vm._v("Precio D")]),
                       _vm._v(" "),
-                      _c("th", [_vm._v("%GM")]),
+                      _c(
+                        "th",
+                        {
+                          directives: [
+                            {
+                              name: "can",
+                              rawName: "v-can",
+                              value: "gestion producto",
+                              expression: "'gestion producto'",
+                            },
+                          ],
+                        },
+                        [_vm._v("%GM")]
+                      ),
                       _vm._v(" "),
-                      _c("th", [_vm._v("%GD")]),
+                      _c(
+                        "th",
+                        {
+                          directives: [
+                            {
+                              name: "can",
+                              rawName: "v-can",
+                              value: "gestion producto",
+                              expression: "'gestion producto'",
+                            },
+                          ],
+                        },
+                        [_vm._v("%GD")]
+                      ),
                       _vm._v(" "),
                       _c("th", [_vm._v("Tipo")]),
                       _vm._v(" "),
-                      _c("th", [_vm._v("Op")]),
+                      _c(
+                        "th",
+                        {
+                          directives: [
+                            {
+                              name: "can",
+                              rawName: "v-can",
+                              value: "gestion producto",
+                              expression: "'gestion producto'",
+                            },
+                          ],
+                        },
+                        [_vm._v("Op")]
+                      ),
                     ],
                     1
                   ),
@@ -89956,9 +89955,41 @@ var render = function () {
                         ])
                       : _c("td", [_vm._v(_vm._s(row.name))]),
                     _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(row.stock))]),
+                    _c(
+                      "td",
+                      {
+                        directives: [
+                          {
+                            name: "can",
+                            rawName: "v-can",
+                            value: "gestion producto",
+                            expression: "'gestion producto'",
+                          },
+                        ],
+                      },
+                      [_vm._v(_vm._s(row.stock))]
+                    ),
                     _vm._v(" "),
-                    _c("td", [_vm._v(_vm._s(_vm._f("currency")(row.cost)))]),
+                    _c(
+                      "td",
+                      {
+                        directives: [
+                          {
+                            name: "can",
+                            rawName: "v-can",
+                            value: "gestion producto",
+                            expression: "'gestion producto'",
+                          },
+                        ],
+                      },
+                      [
+                        _vm._v(
+                          "\n                        " +
+                            _vm._s(_vm._f("currency")(row.cost)) +
+                            "\n                    "
+                        ),
+                      ]
+                    ),
                     _vm._v(" "),
                     _c("td", [
                       _vm._v(
@@ -89983,7 +90014,6 @@ var render = function () {
                             expression: "'gestion producto'",
                           },
                         ],
-                        staticClass: "bg-warning",
                       },
                       [
                         _vm._v(
@@ -90005,7 +90035,6 @@ var render = function () {
                             expression: "'gestion producto'",
                           },
                         ],
-                        staticClass: "bg-info",
                       },
                       [
                         _vm._v(
@@ -90045,20 +90074,6 @@ var render = function () {
                             },
                           },
                           [_c("i", { staticClass: "fi fi-eye" })]
-                        ),
-                        _vm._v(" "),
-                        _c(
-                          "button",
-                          {
-                            staticClass: "btn bg-danger btn-sm",
-                            attrs: { type: "button" },
-                            on: {
-                              click: function ($event) {
-                                return _vm.destroy(row.id)
-                              },
-                            },
-                          },
-                          [_c("i", { staticClass: "fi fi-trash" })]
                         ),
                       ]
                     ),
@@ -91009,96 +91024,88 @@ var render = function () {
                 _vm._v(" "),
                 _vm.form.id
                   ? _c("div", [
-                      _c(
-                        "table",
-                        { staticClass: "table table-dark table-striped" },
-                        [
-                          _c("thead", [
-                            _c("tr", [
-                              _c("th", [_vm._v("Permiso")]),
-                              _vm._v(" "),
-                              _c("th", [
-                                _c("i", { staticClass: "fi fi-wink" }),
-                              ]),
-                            ]),
+                      _c("table", { staticClass: "table" }, [
+                        _c("thead", [
+                          _c("tr", [
+                            _c("th", [_vm._v("Permiso")]),
+                            _vm._v(" "),
+                            _c("th", [_c("i", { staticClass: "fi fi-wink" })]),
                           ]),
-                          _vm._v(" "),
-                          _c(
-                            "tbody",
-                            _vm._l(_vm.permissions, function (item, index) {
-                              return _c("tr", { key: index }, [
-                                _c("td", [_vm._v(_vm._s(item.name))]),
-                                _vm._v(" "),
-                                _c("td", [
-                                  _c("div", { staticClass: "checkbox" }, [
-                                    _c("label", [
-                                      _c("input", {
-                                        directives: [
-                                          {
-                                            name: "model",
-                                            rawName: "v-model",
-                                            value: _vm.form.permissions,
-                                            expression: "form.permissions",
-                                          },
-                                        ],
-                                        attrs: { type: "checkbox" },
-                                        domProps: {
-                                          value: item.name,
-                                          checked: Array.isArray(
-                                            _vm.form.permissions
-                                          )
-                                            ? _vm._i(
-                                                _vm.form.permissions,
-                                                item.name
-                                              ) > -1
-                                            : _vm.form.permissions,
+                        ]),
+                        _vm._v(" "),
+                        _c(
+                          "tbody",
+                          _vm._l(_vm.permissions, function (item, index) {
+                            return _c("tr", { key: index }, [
+                              _c("td", [_vm._v(_vm._s(item.name))]),
+                              _vm._v(" "),
+                              _c("td", [
+                                _c("div", { staticClass: "checkbox" }, [
+                                  _c("label", [
+                                    _c("input", {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value: _vm.form.permissions,
+                                          expression: "form.permissions",
                                         },
-                                        on: {
-                                          change: function ($event) {
-                                            var $$a = _vm.form.permissions,
-                                              $$el = $event.target,
-                                              $$c = $$el.checked ? true : false
-                                            if (Array.isArray($$a)) {
-                                              var $$v = item.name,
-                                                $$i = _vm._i($$a, $$v)
-                                              if ($$el.checked) {
-                                                $$i < 0 &&
-                                                  _vm.$set(
-                                                    _vm.form,
-                                                    "permissions",
-                                                    $$a.concat([$$v])
-                                                  )
-                                              } else {
-                                                $$i > -1 &&
-                                                  _vm.$set(
-                                                    _vm.form,
-                                                    "permissions",
-                                                    $$a
-                                                      .slice(0, $$i)
-                                                      .concat(
-                                                        $$a.slice($$i + 1)
-                                                      )
-                                                  )
-                                              }
+                                      ],
+                                      attrs: { type: "checkbox" },
+                                      domProps: {
+                                        value: item.name,
+                                        checked: Array.isArray(
+                                          _vm.form.permissions
+                                        )
+                                          ? _vm._i(
+                                              _vm.form.permissions,
+                                              item.name
+                                            ) > -1
+                                          : _vm.form.permissions,
+                                      },
+                                      on: {
+                                        change: function ($event) {
+                                          var $$a = _vm.form.permissions,
+                                            $$el = $event.target,
+                                            $$c = $$el.checked ? true : false
+                                          if (Array.isArray($$a)) {
+                                            var $$v = item.name,
+                                              $$i = _vm._i($$a, $$v)
+                                            if ($$el.checked) {
+                                              $$i < 0 &&
+                                                _vm.$set(
+                                                  _vm.form,
+                                                  "permissions",
+                                                  $$a.concat([$$v])
+                                                )
                                             } else {
-                                              _vm.$set(
-                                                _vm.form,
-                                                "permissions",
-                                                $$c
-                                              )
+                                              $$i > -1 &&
+                                                _vm.$set(
+                                                  _vm.form,
+                                                  "permissions",
+                                                  $$a
+                                                    .slice(0, $$i)
+                                                    .concat($$a.slice($$i + 1))
+                                                )
                                             }
-                                          },
+                                          } else {
+                                            _vm.$set(
+                                              _vm.form,
+                                              "permissions",
+                                              $$c
+                                            )
+                                          }
                                         },
-                                      }),
-                                    ]),
+                                      },
+                                    }),
                                   ]),
                                 ]),
-                              ])
-                            }),
-                            0
-                          ),
-                        ]
-                      ),
+                              ]),
+                            ])
+                          }),
+                          0
+                        ),
+                      ]),
                     ])
                   : _vm._e(),
                 _vm._v(" "),

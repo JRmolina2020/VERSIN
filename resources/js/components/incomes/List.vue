@@ -1,9 +1,6 @@
 <template>
     <div>
         <div class="table-responsive">
-            <div class="alert alert-warning" role="alert">
-                Consulta por fecha
-            </div>
             <div class="input-group mt-3">
                 <input
                     class="form-control form-control-sm"
@@ -20,7 +17,7 @@
                     Buscar
                 </button>
             </div>
-            <VTable :data="income" class="table table-dark mt-3">
+            <VTable :data="income" class="table mt-3">
                 <template #head>
                     <tr>
                         <VTh sortKey="product">Producto</VTh>
@@ -54,9 +51,6 @@
             </VTable>
         </div>
 
-        <div class="alert alert-primary" role="alert">
-            Consulta en rango de fecha
-        </div>
         <div class="table-responsive">
             <div class="form-group">
                 <input
@@ -95,7 +89,7 @@
                 :page-size="10"
                 :currentPage.sync="currentPage"
                 @totalPagesChanged="totalPages = $event"
-                class="table table-borderless table-dark mt-3"
+                class="table mt-3"
             >
                 <template #head>
                     <tr>
