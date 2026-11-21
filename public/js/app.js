@@ -88982,7 +88982,7 @@ var render = function () {
       { staticClass: "table-responsive" },
       [
         _c("VTable", {
-          staticClass: "table table-dark table-striped",
+          staticClass: "table",
           attrs: {
             data: _vm.money,
             filters: _vm.filters,
