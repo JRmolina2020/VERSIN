@@ -270,32 +270,48 @@ class FactureController extends Controller
  
 public function efectyCategory($date, $datetwo, $category)
 {
-    $result = DB::table('factures as f')
-        ->join('facture_details as fd', 'fd.facture_id', '=', 'f.id')
-        ->join('products as p', 'p.id', '=', 'fd.product_id')
-        ->where('p.categorie_id', $category)
-        ->whereBetween('f.date_facture', [$date, $datetwo])
-        ->selectRaw("
-            'Efectivo' AS medio_pago,
-            SUM(f.efecty) AS total
-        ")
-        ->where('f.efecty', '>', 0)
-        ->groupByRaw("'Efectivo'")
+    // Consulta base: facturas que contienen productos de la categoría
+    $baseQuery = function () use ($date, $datetwo, $category) {
+        return DB::table('factures as f')
+            ->whereBetween('f.date_facture', [$date, $datetwo])
+            ->whereExists(function ($query) use ($category) {
+                $query->select(DB::raw(1))
+                    ->from('facture_details as fd')
+                    ->join('products as p', 'p.id', '=', 'fd.product_id')
+                    ->whereColumn('fd.facture_id', 'f.id')
+                    ->where('p.categorie_id', $category);
+            });
+    };
 
-        ->unionAll(
-            DB::table('factures as f')
-                ->join('facture_details as fd', 'fd.facture_id', '=', 'f.id')
-                ->join('products as p', 'p.id', '=', 'fd.product_id')
-                ->where('p.categorie_id', $category)
-                ->whereBetween('f.date_facture', [$date, $datetwo])
-                ->where('f.other', '>', 0)
-                ->selectRaw("
-                    f.type_sale AS medio_pago,
-                    SUM(f.other) AS total
-                ")
-                ->groupBy('f.type_sale')
-        )
+    // Total efectivo: una sola suma por factura
+    $efectivo = $baseQuery()
+        ->where('f.efecty', '>', 0)
+        ->sum('f.efecty');
+
+    // Otros medios de pago agrupados por type_sale
+    $otros = $baseQuery()
+        ->where('f.other', '>', 0)
+        ->select('f.type_sale')
+        ->selectRaw('SUM(f.other) AS total')
+        ->groupBy('f.type_sale')
         ->get();
+
+    // Construir resultado
+    $result = collect();
+
+    if ($efectivo > 0) {
+        $result->push([
+            'medio_pago' => 'Efectivo',
+            'total' => $efectivo
+        ]);
+    }
+
+    foreach ($otros as $item) {
+        $result->push([
+            'medio_pago' => $item->type_sale,
+            'total' => $item->total
+        ]);
+    }
 
     return response()->json($result);
 }
