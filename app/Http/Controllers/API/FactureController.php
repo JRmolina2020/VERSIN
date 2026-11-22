@@ -268,53 +268,84 @@ class FactureController extends Controller
     }
 
  
+
 public function efectyCategory($date, $datetwo, $category)
 {
-    // Consulta base: facturas que contienen productos de la categoría
-    $baseQuery = function () use ($date, $datetwo, $category) {
-        return DB::table('factures as f')
-            ->whereBetween('f.date_facture', [$date, $datetwo])
-            ->whereExists(function ($query) use ($category) {
-                $query->select(DB::raw(1))
-                    ->from('facture_details as fd')
-                    ->join('products as p', 'p.id', '=', 'fd.product_id')
-                    ->whereColumn('fd.facture_id', 'f.id')
-                    ->where('p.categorie_id', $category);
-            });
-    };
+    // 1. Valor vendido de la categoría por factura
+    $detalleCategoria = DB::table('facture_details as fd')
+        ->join('products as p', 'p.id', '=', 'fd.product_id')
+        ->where('p.categorie_id', $category)
+        ->select(
+            'fd.facture_id',
+            DB::raw('SUM(fd.tot) AS valor_categoria')
+        )
+        ->groupBy('fd.facture_id');
 
-    // Total efectivo: una sola suma por factura
-    $efectivo = $baseQuery()
-        ->where('f.efecty', '>', 0)
-        ->sum('f.efecty');
+    // 2. Total de detalles por factura
+    $totalDetalles = DB::table('facture_details as fd')
+        ->select(
+            'fd.facture_id',
+            DB::raw('SUM(fd.tot) AS total_detalles')
+        )
+        ->groupBy('fd.facture_id');
 
-    // Otros medios de pago agrupados por type_sale
-    $otros = $baseQuery()
+    // 3. Consulta base
+    $baseQuery = DB::table('factures as f')
+        ->joinSub($detalleCategoria, 'dc', function ($join) {
+            $join->on('dc.facture_id', '=', 'f.id');
+        })
+        ->joinSub($totalDetalles, 'td', function ($join) {
+            $join->on('td.facture_id', '=', 'f.id');
+        })
+        ->whereBetween('f.date_facture', [$date, $datetwo])
+        ->where('f.status', 1)
+        ->where('td.total_detalles', '>', 0);
+
+    // 4. Distribución proporcional del efectivo
+    $efectivo = (clone $baseQuery)
+        ->selectRaw("
+            COALESCE(
+                SUM(
+                    f.efecty *
+                    (dc.valor_categoria / NULLIF(td.total_detalles, 0))
+                ), 0
+            ) AS total
+        ")
+        ->value('total');
+
+    // 5. Distribución proporcional de otros medios de pago
+    $otros = (clone $baseQuery)
         ->where('f.other', '>', 0)
         ->select('f.type_sale')
-        ->selectRaw('SUM(f.other) AS total')
+        ->selectRaw("
+            SUM(
+                f.other *
+                (dc.valor_categoria / NULLIF(td.total_detalles, 0))
+            ) AS total
+        ")
         ->groupBy('f.type_sale')
         ->get();
 
-    // Construir resultado
+    // 6. Construir respuesta
     $result = collect();
 
     if ($efectivo > 0) {
         $result->push([
             'medio_pago' => 'Efectivo',
-            'total' => $efectivo
+            'total' => round($efectivo, 2)
         ]);
     }
 
     foreach ($otros as $item) {
         $result->push([
             'medio_pago' => $item->type_sale,
-            'total' => $item->total
+            'total' => round($item->total, 2)
         ]);
     }
 
     return response()->json($result);
 }
+
 
 
     
