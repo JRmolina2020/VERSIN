@@ -176,58 +176,66 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    padding: 15px 0;
+    padding: 16px 0;
+    margin-top: 10px;
 }
 
-/* Información de registros */
-.product-pagination-info {
+/* Información de paginación */
+.pagination-info {
     font-size: 14px !important;
-    color: #6b6172;
+    color: #51465a;
+    font-weight: 500;
 }
 
-/* Lista de páginas */
-.product-pagination .pagination {
-    display: flex;
-    gap: 5px;
-    margin: 0;
+.pagination-info span {
+    color: #82768c;
+    font-size: 13px !important;
+    margin-left: 4px;
 }
 
-/* Botones de paginación */
-.product-pagination .page-link {
-    min-width: 36px;
-    height: 36px;
+/* Contenedor de botones */
+.pagination-buttons {
     display: flex;
     align-items: center;
+    gap: 6px;
+}
+
+/* Botones */
+.pagination-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    padding: 6px 12px;
+    background: #ffffff;
+    border: 1px solid #e5d9ed;
+    border-radius: 8px;
+    color: #722a8c;
     font-size: 14px !important;
-    font-weight: 500;
-    color: #722a8c !important;
-    background: #ffffff !important;
-    border: 1px solid #e5d9ed !important;
-    border-radius: 7px !important;
-    box-shadow: none !important;
+    font-weight: 600;
+    cursor: pointer;
     transition: all 0.2s ease;
 }
 
 /* Hover */
-.product-pagination .page-link:hover {
-    background: #f5ebfa !important;
-    border-color: #a347d1 !important;
+.pagination-btn:hover:not(:disabled):not(.active) {
+    background: #f5ebfa;
+    border-color: #a347d1;
 }
 
 /* Página activa */
-.product-pagination .page-item.active .page-link {
+.pagination-btn.active {
     background: #722a8c !important;
     border-color: #722a8c !important;
     color: #ffffff !important;
-    font-weight: 600;
 }
 
 /* Botones deshabilitados */
-.product-pagination .page-item.disabled .page-link {
-    color: #b9afc0 !important;
-    background: #f8f7f9 !important;
+.pagination-btn:disabled {
+    background: #f8f7f9;
+    color: #c4bacb;
+    border-color: #eee8f1;
     cursor: not-allowed;
 }
 
@@ -236,5 +244,9 @@
     .product-pagination {
         flex-direction: column;
         align-items: center;
+    }
+
+    .pagination-info {
+        text-align: center;
     }
 }
