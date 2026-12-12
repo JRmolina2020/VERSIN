@@ -345,8 +345,4 @@ public function efectyCategory($date, $datetwo, $category)
 
     return response()->json($result);
 }
-
-
-
-    
 }

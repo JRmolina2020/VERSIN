@@ -452,27 +452,8 @@
                         <h5 class="modal-title" id="exampleModalLabel">
                             Detalle de factura
                         </h5>
-                        <div>
-                            <button
-                                type="button"
-                                @click="
-                                    (divproduct = true), (sendproduct = true)
-                                "
-                                class="btn bg-black btn-sm"
-                            >
-                                <i class="fi fi-flash"></i>
-                            </button>
-
-                            <button
-                                @click="calculateEfecty()"
-                                type="button"
-                                class="btn btn-danger btn-sm"
-                                data-dismiss="modal"
-                            >
-                                <i class="fi fi-close-a"></i>
-                            </button>
-                        </div>
                     </div>
+                    <!-- star body fac details -->
                     <div class="modal-body">
                         <div class="form-group">
                             <input
@@ -482,102 +463,179 @@
                                 placeholder="Buscar productos"
                             />
                         </div>
-                        <div v-if="divproduct">
-                            <form
-                                method="POST"
-                                @submit.enter.prevent="addProduct()"
-                                autocomplete="off"
-                                onKeyPress="if(event.keyCode == 13) event.returnValue = false;"
-                            >
-                                <div class="row">
-                                    <div class="col-lg-4 col-md-6">
-                                        <div class="form-group">
-                                            <label for>Nombre</label>
-                                            <input
-                                                required
-                                                type="text"
-                                                class="form-control form-control-sm"
-                                                v-model="product.name"
-                                            />
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-4 col-md-6">
-                                        <div class="form-group">
-                                            <label for>Precio mayorista</label>
-                                            <currency-input
-                                                required
-                                                class="form-control form-control-sm"
-                                                v-currency="{
-                                                    currency: 'USD',
-                                                    precision: 0,
-                                                    locale: 'en',
-                                                }"
-                                                v-model.number="product.price"
-                                                name="precio de compra"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                                <button
-                                    v-if="!sendproduct"
-                                    class="btn btn-dark btn-sm"
-                                    type="button"
-                                    disabled
-                                >
-                                    <span
-                                        class="spinner-border spinner-border-sm"
-                                        role="status"
-                                        aria-hidden="true"
-                                    ></span>
-                                    Loading...
-                                </button>
-                                <button
-                                    v-if="sendproduct"
-                                    :disabled="errors.any()"
-                                    type="submit"
-                                    class="btn btn-dark btn-sm"
-                                >
-                                    <i class="fi fi-check"></i>
-                                </button>
-                                <button
-                                    type="button"
-                                    @click="divproduct = false"
-                                    class="btn btn-danger btn-sm"
-                                >
-                                    <i class="fi fi-close-a"></i>
-                                </button>
-                            </form>
-                        </div>
+
+                        <!-- modal details products  -->
+
                         <div class="row mt-3">
-                            <div
-                                v-for="(item, index) in filteredList"
-                                :key="'t' + index"
-                                class="col-4"
-                            >
-                                <div
-                                    class="card text-white bg-dark mb-3"
-                                    style="max-width"
-                                    @click="addRow(item, index)"
-                                >
-                                    <div class="card-body">
-                                        <p>
-                                            {{ item.name }}
-                                            {{ item.categorie_id }}
-                                        </p>
-                                        <p
-                                            v-if="type_sale === 1"
-                                            class="card-text"
-                                        >
-                                            {{ item.price | currency }}
-                                        </p>
-                                        <p v-else class="card-text">
-                                            {{ item.price_two | currency }}
-                                        </p>
+                            <div class="col-12">
+                                <div class="product-selection-table">
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Producto</th>
+                                                    <th>Precio</th>
+                                                    <th class="text-center">
+                                                        Acción
+                                                    </th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <tr
+                                                    v-for="(
+                                                        item, index
+                                                    ) in paginatedProducts"
+                                                    :key="'t' + item.id"
+                                                    @click="
+                                                        addRow(
+                                                            item,
+                                                            (currentPage - 1) *
+                                                                pageSize +
+                                                                index
+                                                        )
+                                                    "
+                                                    class="product-row"
+                                                >
+                                                    <!-- PRODUCTO -->
+                                                    <td>
+                                                        <div
+                                                            class="product-name"
+                                                        >
+                                                            <span>{{
+                                                                item.name
+                                                            }}</span>
+                                                        </div>
+                                                    </td>
+
+                                                    <!-- PRECIO -->
+                                                    <td>
+                                                        $<strong
+                                                            class="product-price"
+                                                        >
+                                                            {{
+                                                                (type_sale === 1
+                                                                    ? item.price
+                                                                    : item.price_two)
+                                                                    | currency
+                                                            }}
+                                                        </strong>
+                                                    </td>
+
+                                                    <!-- ACCIÓN -->
+                                                    <td class="text-center">
+                                                        <button
+                                                            type="button"
+                                                            class="btn btn-add-product"
+                                                            @click.stop="
+                                                                addRow(
+                                                                    item,
+                                                                    (currentPage -
+                                                                        1) *
+                                                                        pageSize +
+                                                                        index
+                                                                )
+                                                            "
+                                                        >
+                                                            <i
+                                                                class="fi fi-plus"
+                                                            ></i>
+                                                            Agregar
+                                                        </button>
+                                                    </td>
+                                                </tr>
+
+                                                <!-- SIN RESULTADOS -->
+                                                <tr
+                                                    v-if="
+                                                        filteredList.length ===
+                                                        0
+                                                    "
+                                                >
+                                                    <td
+                                                        colspan="4"
+                                                        class="text-center py-4"
+                                                    >
+                                                        <i
+                                                            class="fi fi-search"
+                                                        ></i>
+                                                        No se encontraron
+                                                        productos.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <!-- PAGINACIÓN -->
+                                    <div
+                                        class="product-pagination"
+                                        v-if="totalProductPages > 1"
+                                    >
+                                        <div class="pagination-info">
+                                            Página {{ currentPage }} de
+                                            {{ totalProductPages }}
+                                            <span>
+                                                ({{ filteredList.length }}
+                                                productos)
+                                            </span>
+                                        </div>
+
+                                        <div class="pagination-buttons">
+                                            <button
+                                                type="button"
+                                                class="pagination-btn"
+                                                :disabled="currentPage === 1"
+                                                @click="
+                                                    changeProductPage(
+                                                        currentPage - 1
+                                                    )
+                                                "
+                                            >
+                                                <i class="fi fi-angle-left"></i>
+                                            </button>
+
+                                            <button
+                                                v-for="page in visibleProductPages"
+                                                :key="'page-' + page"
+                                                type="button"
+                                                class="pagination-btn"
+                                                :class="{
+                                                    active:
+                                                        currentPage === page,
+                                                }"
+                                                @click="changeProductPage(page)"
+                                            >
+                                                {{ page }}
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                class="pagination-btn"
+                                                :disabled="
+                                                    currentPage ===
+                                                    totalProductPages
+                                                "
+                                                @click="
+                                                    changeProductPage(
+                                                        currentPage + 1
+                                                    )
+                                                "
+                                            >
+                                                <i
+                                                    class="fi fi-angle-right"
+                                                ></i>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+                        <!-- end -->
                     </div>
+                    <!-- end details  -->
+
                     <div class="modal-footer">
                         <button
                             @click="calculateEfecty()"
@@ -605,6 +663,8 @@ export default {
 
     data() {
         return {
+            currentPage: 1,
+            pageSize: 4,
             divproduct: false,
             actions: "Factureactions",
             submitted: true,
@@ -650,6 +710,30 @@ export default {
         this.$store.dispatch("MoneySigleactions");
     },
     computed: {
+        paginatedProducts() {
+            const start = (this.currentPage - 1) * this.pageSize;
+
+            return this.filteredList.slice(start, start + this.pageSize);
+        },
+
+        totalProductPages() {
+            return Math.max(
+                1,
+                Math.ceil(this.filteredList.length / this.pageSize)
+            );
+        },
+
+        visibleProductPages() {
+            const pages = [];
+            const start = Math.max(1, this.currentPage - 2);
+            const end = Math.min(this.totalProductPages, this.currentPage + 2);
+
+            for (let page = start; page <= end; page++) {
+                pages.push(page);
+            }
+
+            return pages;
+        },
         ...mapState([
             "urlfactures",
             "urlproducts",
@@ -695,6 +779,11 @@ export default {
                     this.formFacture.dataDetails[i].sub - this.discDetail[i];
             }
             return tot;
+        },
+    },
+    watch: {
+        filteredList() {
+            this.currentPage = 1;
         },
     },
     methods: {
@@ -882,6 +971,13 @@ export default {
             this.formFacture.efecty = this.onViewTot;
             this.formFacture.other = 0;
             this.filters = "";
+        },
+        changeProductPage(page) {
+            if (page < 1 || page > this.totalProductPages) {
+                return;
+            }
+
+            this.currentPage = page;
         },
     },
 };

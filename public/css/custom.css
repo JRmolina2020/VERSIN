@@ -117,3 +117,55 @@
     opacity: 0;
     transform: translateY(8px);
 }
+/* Contenido de la tabla */
+.product-selection-table tbody td {
+    font-size: 14px !important;
+    padding: 12px 10px !important;
+    color: #38313f;
+}
+
+/* Encabezados */
+.product-selection-table thead th {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 13px 10px !important;
+}
+
+/* Buscador */
+.search-input-wrapper .form-control {
+    font-size: 14px !important;
+    height: 40px !important;
+}
+
+/* Contador de productos */
+.product-count {
+    font-size: 13px !important;
+}
+
+/* Botones dentro de la tabla */
+.product-selection-table .btn {
+    font-size: 13px !important;
+    padding: 6px 12px !important;
+}
+/* Botón Agregar producto */
+.product-selection-table .btn-add-product {
+    background: #722a8c !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 7px !important;
+    padding: 7px 14px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    height: 34px;
+    transition: all 0.2s ease;
+}
+
+.product-selection-table .btn-add-product:hover {
+    background: #5b1f91 !important;
+    box-shadow: 0 3px 8px rgba(114, 42, 140, 0.2);
+    transform: translateY(-1px);
+}
+
+.product-selection-table .btn-add-product:active {
+    transform: scale(0.97);
+}

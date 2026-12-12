@@ -16,7 +16,7 @@
                 VENTAS DEL DÍA
             </div>
         </div>
-        <!-- <div class="row">
+        <div class="row">
             <div class="col-lg-3">
                 <div class="input-group">
                     <input
@@ -44,7 +44,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3">
+            <!-- <div class="col-lg-3">
                 <div class="input-group">
                     <select
                         v-model="search_sale"
@@ -69,8 +69,8 @@
                         </button>
                     </div>
                 </div>
-            </div>
-        </div> -->
+            </div> -->
+        </div>
 
         <div class="table-responsive">
             <VTable
