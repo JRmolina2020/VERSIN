@@ -664,7 +664,7 @@ export default {
     data() {
         return {
             currentPage: 1,
-            pageSize: 4,
+            pageSize: 1,
             divproduct: false,
             actions: "Factureactions",
             submitted: true,
